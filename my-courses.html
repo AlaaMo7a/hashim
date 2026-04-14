@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Courses — Course Organizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ HEADER / NAV ═══════════ -->
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <div class="logo">Course<span>Organizer</span></div>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNav()">☰</button>
+        <nav id="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="my-courses.html" class="active">My Courses</a></li>
+            <li><a href="add-course.html">Add Course</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <main>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Academic record</p>
+        <h1>My Courses</h1>
+        <p>A complete overview of all your enrolled and completed courses, credits, and instructors.</p>
+      </div>
+    </section>
+
+    <!-- Table Section -->
+    <section class="table-section">
+      <div class="container">
+
+        <div class="table-toolbar">
+          <p class="table-count">Showing <strong>8 courses</strong> &mdash; 26 total credit hours</p>
+          <a href="add-course.html" class="btn btn-primary">+ Add New Course</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Course Name</th>
+                <th>Course Code</th>
+                <th>Instructor</th>
+                <th>Credits</th>
+                <th>Semester</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr>
+                <td>1</td>
+                <td><strong>Introduction to Computer Science</strong></td>
+                <td>CS101</td>
+                <td>Dr. Amira Hassan</td>
+                <td><span class="credits-pill">3 cr</span></td>
+                <td>Fall 2025</td>
+                <td><span class="badge badge-complete">Completed</span></td>
+                <td>Final exam passed with distinction</td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td><strong>Calculus I</strong></td>
+                <td>MATH201</td>
+                <td>Prof. Khaled Nour</td>
+                <td><span class="credits-pill">4 cr</span></td>
+                <td>Fall 2025</td>
+                <td><span class="badge badge-complete">Completed</span></td>
+                <td>Review limits and derivatives before MATH202</td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td><strong>Data Structures &amp; Algorithms</strong></td>
+                <td>CS220</td>
+                <td>Dr. Sara El-Sayed</td>
+                <td><span class="credits-pill">3 cr</span></td>
+                <td>Spring 2026</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Midterm scheduled April 28</td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td><strong>Technical Writing</strong></td>
+                <td>ENG150</td>
+                <td>Ms. Layla Osman</td>
+                <td><span class="credits-pill">2 cr</span></td>
+                <td>Spring 2026</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Portfolio due May 15</td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td><strong>Database Systems</strong></td>
+                <td>CS310</td>
+                <td>Dr. Amira Hassan</td>
+                <td><span class="credits-pill">3 cr</span></td>
+                <td>Spring 2026</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Group project — team of 3</td>
+              </tr>
+
+              <tr>
+                <td>6</td>
+                <td><strong>Linear Algebra</strong></td>
+                <td>MATH250</td>
+                <td>Prof. Khaled Nour</td>
+                <td><span class="credits-pill">3 cr</span></td>
+                <td>Spring 2026</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Weekly problem sets on Thursdays</td>
+              </tr>
+
+              <tr>
+                <td>7</td>
+                <td><strong>Operating Systems</strong></td>
+                <td>CS401</td>
+                <td>Dr. Sara El-Sayed</td>
+                <td><span class="credits-pill">4 cr</span></td>
+                <td>Summer 2026</td>
+                <td><span class="badge badge-pending">Pending</span></td>
+                <td>Pre-registration confirmed — starts June 1</td>
+              </tr>
+
+              <tr>
+                <td>8</td>
+                <td><strong>Human-Computer Interaction</strong></td>
+                <td>CS360</td>
+                <td>Ms. Layla Osman</td>
+                <td><span class="credits-pill">3 cr</span></td>
+                <td>Summer 2026</td>
+                <td><span class="badge badge-pending">Pending</span></td>
+                <td>Interested in UX research track</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div><!-- /.table-wrap -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Course<span>Organizer</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="my-courses.html">My Courses</a></li>
+          <li><a href="add-course.html">Add Course</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2026 Personal Course Organizer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('main-nav').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Course — Course Organizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ HEADER / NAV ═══════════ -->
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <div class="logo">Course<span>Organizer</span></div>
+        <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNav()">☰</button>
+        <nav id="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="my-courses.html">My Courses</a></li>
+            <li><a href="add-course.html" class="active">Add Course</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <main>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">New entry</p>
+        <h1>Add a Course</h1>
+        <p>Fill in the details below to add a new course to your organizer. Fields marked <span style="color:var(--accent);">*</span> are required.</p>
+      </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+      <div class="container">
+        <div class="form-card">
+
+          <form id="addCourseForm" novalidate>
+
+            <!-- Row: Course Name + Code -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courseName">Course Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="courseName"
+                  name="courseName"
+                  placeholder="e.g. Introduction to Python"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="courseCode">Course Code</label>
+                <input
+                  type="text"
+                  id="courseCode"
+                  name="courseCode"
+                  placeholder="e.g. CS102"
+                />
+              </div>
+            </div>
+
+            <!-- Row: Instructor + Department -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="instructor">Instructor <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="instructor"
+                  name="instructor"
+                  placeholder="e.g. Dr. Jane Smith"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department">
+                  <option value="">— Select department —</option>
+                  <option value="cs">Computer Science</option>
+                  <option value="math">Mathematics</option>
+                  <option value="eng">Engineering</option>
+                  <option value="bus">Business</option>
+                  <option value="sci">Natural Sciences</option>
+                  <option value="hum">Humanities</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row: Credit Hours + Semester -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="credits">Credit Hours <span class="req">*</span></label>
+                <input
+                  type="number"
+                  id="credits"
+                  name="credits"
+                  min="1"
+                  max="12"
+                  placeholder="e.g. 3"
+                  required
+                />
+                <span class="form-hint">Typically between 1 and 6 credit hours.</span>
+              </div>
+              <div class="form-group">
+                <label for="semester">Semester</label>
+                <select id="semester" name="semester">
+                  <option value="">— Select semester —</option>
+                  <option value="fall-2025">Fall 2025</option>
+                  <option value="spring-2026">Spring 2026</option>
+                  <option value="summer-2026">Summer 2026</option>
+                  <option value="fall-2026">Fall 2026</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Status -->
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="active">Active — currently enrolled</option>
+                <option value="pending">Pending — registered, not started</option>
+                <option value="complete">Completed</option>
+              </select>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea
+                id="notes"
+                name="notes"
+                placeholder="Add any personal notes, reminders, or deadlines for this course…"
+              ></textarea>
+              <span class="form-hint">Optional — visible only to you.</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Course</button>
+              <button type="reset"  class="btn-outline">Clear Form</button>
+            </div>
+
+            <!-- Success message -->
+            <div class="form-success" id="successMsg" role="alert">
+              ✅ Course saved successfully! <a href="my-courses.html">View My Courses &rarr;</a>
+            </div>
+
+          </form>
+        </div><!-- /.form-card -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Course<span>Organizer</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="my-courses.html">My Courses</a></li>
+          <li><a href="add-course.html">Add Course</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2026 Personal Course Organizer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('main-nav').classList.toggle('open');
+    }
+
+    document.getElementById('addCourseForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name    = document.getElementById('courseName').value.trim();
+      const instr   = document.getElementById('instructor').value.trim();
+      const credits = document.getElementById('credits').value.trim();
+
+      if (!name || !instr || !credits) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      const msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+      msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+
+</body>
+</html>
